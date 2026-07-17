@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -18,7 +17,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
-    /* ===== RESET & BASE ===== */
     * {
       margin: 0;
       padding: 0;
@@ -38,7 +36,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* ===== PARTICULES ANIMÉES ===== */
     #particles-canvas {
       position: fixed;
       inset: 0;
@@ -49,7 +46,6 @@
       opacity: 0.6;
     }
 
-    /* ===== FOND ANIMÉ ===== */
     .bg-shapes {
       position: fixed;
       inset: 0;
@@ -106,7 +102,36 @@
       z-index: 1;
     }
 
-    /* ===== BANDEAU ===== */
+    #toast {
+      position: fixed;
+      bottom: 90px;
+      right: 22px;
+      background: rgba(0, 212, 255, 0.12);
+      border: 1px solid rgba(0, 212, 255, 0.25);
+      backdrop-filter: blur(15px);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 3000;
+      max-width: 300px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    #toast.show {
+      transform: translateX(0);
+    }
+
+    #toast .toast-icon {
+      font-size: 20px;
+    }
+
     .trust-bar {
       background: linear-gradient(90deg, #0082ff, #00d4ff, #0082ff);
       background-size: 200% 100%;
@@ -138,7 +163,6 @@
       gap: 6px;
     }
 
-    /* ===== HEADER ===== */
     header {
       position: sticky;
       top: 0;
@@ -295,14 +319,12 @@
       }
     }
 
-    /* ===== CONTAINER ===== */
     .container {
       max-width: 1100px;
       margin: auto;
       padding: 30px 20px 40px;
     }
 
-    /* ===== HERO ===== */
     .hero {
       display: grid;
       grid-template-columns: 1.3fr 1fr;
@@ -414,7 +436,47 @@
       font-weight: 700;
     }
 
-    /* ===== SECTIONS ===== */
+    .promo-banner {
+      background: linear-gradient(135deg, rgba(255, 204, 0, 0.08), rgba(255, 68, 0, 0.05));
+      border: 1px solid rgba(255, 204, 0, 0.2);
+      border-radius: 16px;
+      padding: 16px 24px;
+      margin: 20px 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      animation: fadeInUp 0.6s ease;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .promo-banner:hover {
+      border-color: rgba(255, 204, 0, 0.4);
+      box-shadow: 0 0 30px rgba(255, 204, 0, 0.05);
+    }
+
+    .promo-banner .promo-text {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .promo-banner .promo-text span {
+      color: #ffcc00;
+    }
+
+    .promo-banner .promo-code {
+      background: rgba(255, 204, 0, 0.12);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #ffcc00;
+      border: 1px dashed rgba(255, 204, 0, 0.3);
+      letter-spacing: 1px;
+    }
+
     .section-title {
       display: flex;
       align-items: baseline;
@@ -442,7 +504,6 @@
       animation: fadeInUp 0.7s ease;
     }
 
-    /* ===== GRILLE PRODUITS ===== */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -477,6 +538,9 @@
     }
     .card:nth-child(5) {
       animation-delay: 0.25s;
+    }
+    .card:nth-child(6) {
+      animation-delay: 0.3s;
     }
 
     .card::before {
@@ -683,7 +747,30 @@
       transform: scale(0.97);
     }
 
-    /* ===== MOYENS DE PAIEMENT ===== */
+    .btn-add-cart {
+      background: linear-gradient(45deg, #00c853, #00e676);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s ease;
+      font-size: 13px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-add-cart:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 200, 83, 0.3);
+    }
+
+    .btn-add-cart:active {
+      transform: scale(0.95);
+    }
+
     .pay-methods {
       display: flex;
       gap: 12px;
@@ -719,7 +806,6 @@
       box-shadow: 0 5px 30px rgba(255, 204, 0, 0.2);
     }
 
-    /* ===== AVIS ===== */
     .review-card {
       background: rgba(22, 27, 34, 0.9);
       border: 1px solid #30363d;
@@ -759,7 +845,6 @@
       opacity: 0.8;
     }
 
-    /* ===== FAQ ===== */
     .faq-item {
       background: rgba(22, 27, 34, 0.9);
       border: 1px solid #30363d;
@@ -815,7 +900,6 @@
       font-size: 18px;
     }
 
-    /* ===== MODAL ===== */
     .modal {
       position: fixed;
       inset: 0;
@@ -924,6 +1008,16 @@
       border-color: rgba(0, 212, 255, 0.3);
     }
 
+    .form-group input[type="number"]::-webkit-outer-spin-button,
+    .form-group input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .form-group input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
     .cart-item {
       display: flex;
       justify-content: space-between;
@@ -992,7 +1086,6 @@
       text-shadow: 0 0 30px rgba(255, 204, 0, 0.1);
     }
 
-    /* ===== LOADER INTELLIGENT ===== */
     .loader-overlay {
       position: fixed;
       inset: 0;
@@ -1081,7 +1174,6 @@
       font-family: monospace;
     }
 
-    /* ===== WHATSAPP FLOAT ===== */
     .whatsapp-float {
       position: fixed;
       bottom: 22px;
@@ -1120,7 +1212,6 @@
       }
     }
 
-    /* ===== FOOTER ===== */
     footer {
       text-align: center;
       padding: 40px 20px;
@@ -1131,7 +1222,57 @@
       margin-top: 20px;
     }
 
-    /* ===== RESPONSIVE ===== */
+    .thank-you-page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      min-height: 60vh;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .thank-you-page .check {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes bounceIn {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.2);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .thank-you-page h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #00d4ff, #ffcc00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .thank-you-page p {
+      opacity: 0.7;
+      max-width: 400px;
+      line-height: 1.7;
+    }
+
+    .thank-you-page .btn {
+      max-width: 280px;
+      margin-top: 20px;
+    }
+
     @media (max-width: 768px) {
       .hero {
         grid-template-columns: 1fr;
@@ -1190,6 +1331,13 @@
       .loader-progress-bar {
         width: 160px;
       }
+      .promo-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .thank-you-page h2 {
+        font-size: 22px;
+      }
     }
 
     @media (max-width: 480px) {
@@ -1211,9 +1359,16 @@
         font-size: 12px;
         padding: 10px 12px;
       }
+      #toast {
+        bottom: 80px;
+        right: 12px;
+        left: 12px;
+        max-width: none;
+        font-size: 12px;
+        padding: 10px 16px;
+      }
     }
 
-    /* ===== ANIMATIONS DIVERSES ===== */
     @keyframes popIn {
       0% {
         opacity: 0;
@@ -1229,7 +1384,6 @@
       animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
-    /* Scrollbar personnalisée */
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -1243,22 +1397,58 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #00d4ff;
     }
+
+    .shake {
+      animation: shake 0.5s ease;
+    }
+
+    @keyframes shake {
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+      20% {
+        transform: translateX(-10px);
+      }
+      40% {
+        transform: translateX(10px);
+      }
+      60% {
+        transform: translateX(-6px);
+      }
+      80% {
+        transform: translateX(6px);
+      }
+    }
+
+    .badge-total {
+      background: rgba(0, 212, 255, 0.08);
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: #00d4ff;
+      border: 1px solid rgba(0, 212, 255, 0.15);
+      margin-left: 8px;
+      display: none;
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- ===== PARTICULES ===== -->
   <canvas id="particles-canvas"></canvas>
 
-  <!-- ===== FOND ANIMÉ ===== -->
   <div class="bg-shapes">
     <div class="shape shape1"></div>
     <div class="shape shape2"></div>
     <div class="shape shape3"></div>
   </div>
 
-  <!-- ===== LOADER INTELLIGENT ===== -->
+  <div id="toast">
+    <span class="toast-icon">✅</span>
+    <span id="toastMessage">Ajouté au panier !</span>
+  </div>
+
   <div class="loader-overlay" id="loaderOverlay">
     <div class="loader-container">
       <div class="loader-ring"></div>
@@ -1271,22 +1461,20 @@
     </div>
   </div>
 
-  <!-- ===== CONTENU ===== -->
   <div class="content">
 
-    <!-- BANDEAU -->
     <div class="trust-bar">
       <span>⚡ Livraison en quelques minutes</span>
       <span>🔒 Paiement MTN Mobile Money</span>
       <span>💬 Support WhatsApp 24/7</span>
     </div>
 
-    <!-- HEADER -->
     <header>
       <div class="nav">
         <div class="brand">
           <span class="brand-text">💎 FF DIAMOND SHOP</span>
           <span class="flag-cm">🇨🇲 Cameroun</span>
+          <span class="badge-total" id="totalItemsBadge">📦 0</span>
         </div>
         <div class="nav-actions">
           <button class="lang-toggle" id="langToggle" onclick="toggleLang()">
@@ -1299,7 +1487,6 @@
       </div>
     </header>
 
-    <!-- HERO -->
     <section class="container hero">
       <div>
         <h1 id="heroTitle">Recharge Free Fire 🇨🇲</h1>
@@ -1314,8 +1501,12 @@
       <img src="https://i.ibb.co/ZppWvQrc/531701642-748394264629785-3895236103836514434-n-jpg-stp-dst-jpg-s720x720-tt6-nc-cat-109-ccb-1-7-nc.jpg" alt="Free Fire Logo" loading="lazy">
     </section>
 
-    <!-- PRODUITS -->
     <main class="container">
+
+      <div class="promo-banner" onclick="applyPromo()">
+        <div class="promo-text">🎁 <span>Offre Spéciale</span> - 5% de réduction sur votre première commande !</div>
+        <div class="promo-code">CODE: FF5</div>
+      </div>
 
       <div class="section-title">
         <h2 id="diamondTitle">💎 Nos Packs Diamants</h2>
@@ -1338,7 +1529,6 @@
       <p class="section-sub" id="upgradeSub">Faites progresser votre compte plus vite</p>
       <div class="grid" id="upgradeGrid"></div>
 
-      <!-- MOYENS DE PAIEMENT -->
       <div class="section-title" style="margin-top:60px;">
         <h2 id="payTitle">💳 Moyen de paiement</h2>
         <span class="glow-line"></span>
@@ -1351,7 +1541,6 @@
         ⚠️ Service disponible <strong>uniquement au Cameroun</strong> avec paiement <strong>MTN Mobile Money</strong>.
       </p>
 
-      <!-- AVIS -->
       <div class="section-title" style="margin-top:60px;">
         <h2 id="reviewTitle">🗣️ Avis clients</h2>
         <span class="glow-line"></span>
@@ -1359,7 +1548,6 @@
       <p class="section-sub" id="reviewSub">Retours de joueurs camerounais déjà servis</p>
       <div class="grid" id="reviewsGrid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"></div>
 
-      <!-- FAQ -->
       <div class="section-title" style="margin-top:60px;">
         <h2 id="faqTitle">❓ Questions fréquentes</h2>
         <span class="glow-line"></span>
@@ -1368,18 +1556,15 @@
 
     </main>
 
-    <!-- FOOTER -->
     <footer>
       <span id="footerText">&copy; 2026 FF Diamond Shop 🇨🇲 — Service de recharge indépendant, non affilié à Garena.<br>Toutes les commandes sont confirmées manuellement via WhatsApp avant tout paiement.<br><strong style="opacity:0.8;">📍 Disponible uniquement au Cameroun — Paiement MTN Mobile Money</strong></span>
     </footer>
   </div>
 
-  <!-- WHATSAPP FLOAT -->
-  <a class="whatsapp-float" href="https://wa.me/237682671829?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20FF%20Diamond%20Shop" target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp">
+  <a class="whatsapp-float" href="https://wa.me/237692426260?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20FF%20Diamond%20Shop" target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp">
     💬
   </a>
 
-  <!-- MODAL PANIER -->
   <div class="modal" id="modal">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal()" aria-label="Fermer">✕</button>
@@ -1391,17 +1576,17 @@
 
         <div class="form-group">
           <label id="labelName">Prénom & Nom *</label>
-          <input type="text" id="fullName" placeholder="Ex: Jean Dupont">
+          <input type="text" id="fullName" placeholder="Ex: Jean Dupont" inputmode="text">
         </div>
 
         <div class="form-group">
           <label id="labelCity">Ville / Région *</label>
-          <input type="text" id="city" placeholder="Ex: Douala, Yaoundé, Bafoussam...">
+          <input type="text" id="city" placeholder="Ex: Douala, Yaoundé, Bafoussam..." inputmode="text">
         </div>
 
         <div class="form-group">
           <label id="labelId">ID Player Free Fire *</label>
-          <input type="number" id="idPlayer" placeholder="Ex: 102938475">
+          <input type="number" id="idPlayer" placeholder="Ex: 102938475" inputmode="numeric" pattern="[0-9]*">
         </div>
 
         <div class="form-group">
@@ -1414,7 +1599,7 @@
 
         <div class="form-group">
           <label id="labelPhone">Numéro MTN Mobile Money *</label>
-          <input type="tel" id="phoneNumber" placeholder="Ex: 6XXXXXXXX" maxlength="9">
+          <input type="tel" id="phoneNumber" placeholder="Ex: 6XXXXXXXX" maxlength="9" inputmode="numeric" pattern="[0-9]*">
           <div class="form-hint" id="phoneHint">9 chiffres, commence par 6 (ex: 682671829)</div>
         </div>
 
@@ -1431,10 +1616,14 @@
     </div>
   </div>
 
+  <div class="container thank-you-page" id="thankYouPage">
+    <div class="check">🎉</div>
+    <h2>Commande confirmée !</h2>
+    <p>Votre commande a été envoyée avec succès. Vous allez recevoir un message WhatsApp avec les instructions de paiement.</p>
+    <button class="btn" onclick="goHome()">🏠 Retour à l'accueil</button>
+  </div>
+
   <script>
-    // ============================================================
-    // 1. PARTICULES ANIMÉES (Canvas)
-    // ============================================================
     const canvas = document.getElementById('particles-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -1462,8 +1651,6 @@
       update() {
         this.x += this.speedX;
         this.y += this.speedY;
-
-        // Attraction vers la souris
         const dx = mouseX - this.x;
         const dy = mouseY - this.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
@@ -1472,16 +1659,12 @@
           this.speedX += dx * force * 0.01;
           this.speedY += dy * force * 0.01;
         }
-
-        // Limites de vitesse
         const maxSpeed = 1.5;
         const spd = Math.sqrt(this.speedX * this.speedX + this.speedY * this.speedY);
         if (spd > maxSpeed) {
           this.speedX = (this.speedX / spd) * maxSpeed;
           this.speedY = (this.speedY / spd) * maxSpeed;
         }
-
-        // Rebonds
         if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
         if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
       }
@@ -1492,8 +1675,6 @@
         ctx.fillStyle = this.color;
         ctx.globalAlpha = this.opacity;
         ctx.fill();
-
-        // Glow
         ctx.shadowColor = this.color;
         ctx.shadowBlur = 15;
         ctx.fill();
@@ -1501,7 +1682,6 @@
       }
     }
 
-    // Créer des particules
     for (let i = 0; i < 80; i++) {
       particles.push(new Particle());
     }
@@ -1512,8 +1692,6 @@
         p.update();
         p.draw();
       });
-
-      // Connecter les particules proches
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
@@ -1534,7 +1712,6 @@
       requestAnimationFrame(animateParticles);
     }
 
-    // Suivi de la souris
     document.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
@@ -1550,13 +1727,9 @@
 
     animateParticles();
 
-    // ============================================================
-    // 2. EFFET RIPPLE SUR LES BOUTONS
-    // ============================================================
     document.addEventListener('click', function(e) {
-      const target = e.target.closest('.btn, .btn-cart, .lang-toggle, .btn-danger, .btn-ghost');
+      const target = e.target.closest('.btn, .btn-cart, .lang-toggle, .btn-danger, .btn-ghost, .btn-add-cart');
       if (!target) return;
-
       const rect = target.getBoundingClientRect();
       const ripple = document.createElement('span');
       ripple.className = 'ripple';
@@ -1568,9 +1741,6 @@
       setTimeout(() => ripple.remove(), 600);
     });
 
-    // ============================================================
-    // 3. DONNÉES PRODUITS
-    // ============================================================
     const products = {
       diamonds: [
         { id: 1, name: '110 Diamants', price: 700 },
@@ -1636,10 +1806,9 @@
 
     let cart = {};
     let currentLang = 'fr';
+    let isProcessing = false;
+    let promoApplied = false;
 
-    // ============================================================
-    // 4. TRADUCTIONS
-    // ============================================================
     const translations = {
       fr: {
         heroTitle: 'Recharge Free Fire 🇨🇲',
@@ -1683,7 +1852,16 @@
         loaderSub4: 'Ouverture de la conversation',
         alertFill: '⚠️ Veuillez remplir toutes les informations !',
         alertId: "⚠️ L'ID Player doit contenir uniquement des chiffres.",
-        alertPhone: "⚠️ Numéro Mobile Money invalide. Format attendu : 9 chiffres commençant par 6 (Ex: 682671829)."
+        alertPhone: "⚠️ Numéro Mobile Money invalide. Format attendu : 9 chiffres commençant par 6 (Ex: 682671829).",
+        toastAdded: '✅ Ajouté au panier !',
+        toastAddedQty: '✅ {name} (x{qty}) ajouté !',
+        promoText: '🎁 <span>Offre Spéciale</span> - 5% de réduction sur votre première commande !',
+        promoCode: 'CODE: FF5',
+        promoApplied: '🎉 Réduction de 5% appliquée !',
+        promoAlready: '✅ Réduction déjà appliquée !',
+        thankTitle: 'Commande confirmée !',
+        thankText: 'Votre commande a été envoyée avec succès. Vous allez recevoir un message WhatsApp avec les instructions de paiement.',
+        thankBtn: '🏠 Retour à l\'accueil'
       },
       en: {
         heroTitle: 'Free Fire Recharge 🇨🇲',
@@ -1727,7 +1905,16 @@
         loaderSub4: 'Opening conversation',
         alertFill: '⚠️ Please fill in all information!',
         alertId: "⚠️ ID Player must contain only numbers.",
-        alertPhone: "⚠️ Invalid Mobile Money number. Expected format: 9 digits starting with 6 (Ex: 682671829)."
+        alertPhone: "⚠️ Invalid Mobile Money number. Expected format: 9 digits starting with 6 (Ex: 682671829).",
+        toastAdded: '✅ Added to cart!',
+        toastAddedQty: '✅ {name} (x{qty}) added!',
+        promoText: '🎁 <span>Special Offer</span> - 5% off your first order!',
+        promoCode: 'CODE: FF5',
+        promoApplied: '🎉 5% discount applied!',
+        promoAlready: '✅ Discount already applied!',
+        thankTitle: 'Order confirmed!',
+        thankText: 'Your order has been sent successfully. You will receive a WhatsApp message with payment instructions.',
+        thankBtn: '🏠 Back to home'
       }
     };
 
@@ -1735,9 +1922,6 @@
       return translations[currentLang][key] || key;
     }
 
-    // ============================================================
-    // 5. CHANGEMENT DE LANGUE
-    // ============================================================
     function toggleLang() {
       currentLang = currentLang === 'fr' ? 'en' : 'fr';
       document.getElementById('langIcon').textContent = currentLang === 'fr' ? '🇫🇷' : '🇬🇧';
@@ -1746,7 +1930,6 @@
     }
 
     function updateUI() {
-      // Textes statiques
       document.getElementById('heroTitle').innerHTML = t('heroTitle');
       document.getElementById('heroDesc').textContent = t('heroDesc');
       document.getElementById('heroPay').innerHTML = t('heroPay');
@@ -1774,17 +1957,17 @@
       document.getElementById('confirmNotice').textContent = t('confirmNotice');
       document.getElementById('continueBtn').textContent = t('continueBtn');
       document.getElementById('footerText').innerHTML = t('footerText');
-
-      // Re-rendre les produits et avis
+      document.querySelector('.promo-banner .promo-text').innerHTML = t('promoText');
+      document.querySelector('.promo-banner .promo-code').textContent = t('promoCode');
+      document.querySelector('#thankYouPage h2').textContent = t('thankTitle');
+      document.querySelector('#thankYouPage p').textContent = t('thankText');
+      document.querySelector('#thankYouPage .btn').textContent = t('thankBtn');
       renderProducts();
       renderReviews();
       renderFaqs();
       updateCart();
     }
 
-    // ============================================================
-    // 6. RENDU PRODUITS
-    // ============================================================
     function renderProducts() {
       const addText = t('addToCart');
       const dGrid = document.getElementById('diamondGrid');
@@ -1796,7 +1979,7 @@
               <img class="product-img" loading="lazy" src="https://i.ibb.co/cSn63Jvc/495077066-608102602304064-8697694855776305520-n-jpg-nc-cat-101-ccb-1-7-nc-sid-9f807c-nc-eui2-Ae-FF.jpg" alt="${p.name}">
               <h3>${p.name}</h3>
               <span class="price">${p.price} <small>FCFA</small></span>
-              <button class="btn" onclick="addToCart(${p.id}, 'diamonds')">${addText}</button>
+              <button class="btn-add-cart" onclick="addToCart(${p.id}, 'diamonds')">${addText}</button>
             </div>
           `).join('');
 
@@ -1808,7 +1991,7 @@
               <img class="product-img" loading="lazy" src="https://i.ibb.co/sdXr0TyT/614184102-1560285791686856-6336493226340822985-n-jpg-stp-dst-jpg-p480x480-tt6-nc-cat-102-ccb-1-7-n.jpg" alt="${p.name}">
               <h3>${p.name}</h3>
               <span class="price">${p.price} <small>FCFA</small></span>
-              <button class="btn" onclick="addToCart(${p.id}, 'subs')">${addText}</button>
+              <button class="btn-add-cart" onclick="addToCart(${p.id}, 'subs')">${addText}</button>
             </div>
           `).join('');
 
@@ -1820,11 +2003,9 @@
               <div style="font-size:40px; margin-bottom:10px;">🚀</div>
               <h3>${p.name}</h3>
               <span class="price">${p.price} <small>FCFA</small></span>
-              <button class="btn" onclick="addToCart(${p.id}, 'upgrades')">${addText}</button>
+              <button class="btn-add-cart" onclick="addToCart(${p.id}, 'upgrades')">${addText}</button>
             </div>
           `).join('');
-
-      // Ré-attacher les événements ripple
     }
 
     function renderReviews() {
@@ -1853,18 +2034,30 @@
           `).join('');
     }
 
-    // ============================================================
-    // 7. PANIER
-    // ============================================================
+    function showToast(message, icon = '✅') {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = message;
+      toast.querySelector('.toast-icon').textContent = icon;
+      toast.classList.add('show');
+      clearTimeout(toast._timeout);
+      toast._timeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
     function addToCart(id, category) {
       const p = products[category].find(x => x.id === id);
       if (cart[id]) {
         cart[id].qty++;
+        showToast(t('toastAddedQty').replace('{name}', p.name).replace('{qty}', cart[id].qty));
       } else {
         cart[id] = { ...p, qty: 1 };
+        showToast(t('toastAdded'));
       }
       updateCart();
-      openModal();
+      document.querySelector('.btn-cart').classList.add('shake');
+      setTimeout(() => document.querySelector('.btn-cart').classList.remove('shake'), 500);
     }
 
     function changeQty(id, delta) {
@@ -1879,14 +2072,20 @@
     function removeFromCart(id) {
       delete cart[id];
       updateCart();
+      showToast('🗑️ ' + (currentLang === 'fr' ? 'Retiré du panier' : 'Removed from cart'));
     }
 
     function updateCart() {
       const itemsDiv = document.getElementById('cartItems');
       const items = Object.values(cart);
       const badge = document.getElementById('cartCount');
+      const totalBadge = document.getElementById('totalItemsBadge');
       const removeText = t('remove');
       const emptyText = t('emptyCart');
+
+      const totalQty = items.reduce((sum, i) => sum + i.qty, 0);
+      totalBadge.textContent = '📦 ' + totalQty;
+      totalBadge.style.display = totalQty > 0 ? 'inline-block' : 'none';
 
       if (items.length === 0) {
         itemsDiv.innerHTML = `<p style='text-align:center; opacity:0.5; padding:20px;'>${emptyText}</p>`;
@@ -1913,18 +2112,29 @@
             </div>
           `).join('');
 
-      const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
-      document.getElementById('totalPrice').innerText = `${t('totalLabel')} ${total} FCFA`;
+      let total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+      if (promoApplied) {
+        total = Math.round(total * 0.95);
+        document.getElementById('totalPrice').innerHTML = `${t('totalLabel')} ${total} FCFA <small style="color:#00ff88;font-size:12px;display:block;">🎉 -5% promo appliquée</small>`;
+      } else {
+        document.getElementById('totalPrice').innerText = `${t('totalLabel')} ${total} FCFA`;
+      }
       document.getElementById('formSection').style.display = "block";
 
-      const totalQty = items.reduce((sum, i) => sum + i.qty, 0);
       badge.innerText = totalQty;
       badge.style.display = "inline";
     }
 
-    // ============================================================
-    // 8. MODAL
-    // ============================================================
+    function applyPromo() {
+      if (promoApplied) {
+        showToast(t('promoAlready'), '✅');
+        return;
+      }
+      promoApplied = true;
+      showToast(t('promoApplied'), '🎉');
+      updateCart();
+    }
+
     function openModal() {
       document.getElementById('modal').style.display = "flex";
       document.body.style.overflow = "hidden";
@@ -1943,17 +2153,12 @@
       if (e.key === 'Escape') closeModal();
     });
 
-    // ============================================================
-    // 9. FAQ
-    // ============================================================
     function toggleFaq(i) {
       document.getElementById('faq-' + i).classList.toggle('open');
     }
 
-    // ============================================================
-    // 10. LOADER INTELLIGENT AVEC PING
-    // ============================================================
     function startLoading() {
+      if (isProcessing) return;
       const name = document.getElementById('fullName').value.trim();
       const city = document.getElementById('city').value.trim();
       const idPlayer = document.getElementById('idPlayer').value.trim();
@@ -1975,10 +2180,10 @@
         return;
       }
 
+      isProcessing = true;
       const confirmBtn = document.getElementById('confirmBtn');
       confirmBtn.disabled = true;
 
-      // Afficher le loader
       const overlay = document.getElementById('loaderOverlay');
       overlay.style.display = "flex";
 
@@ -1987,10 +2192,8 @@
       const subEl = document.getElementById('loaderSub');
       const pingEl = document.getElementById('loaderPing');
 
-      // Mesurer le ping
       const startTime = performance.now();
 
-      // Étapes du loader
       const steps = [
         { progress: 15, status: t('loaderStatus1'), sub: t('loaderSub1') },
         { progress: 40, status: t('loaderStatus2'), sub: t('loaderSub2') },
@@ -2001,28 +2204,20 @@
 
       let stepIndex = 0;
 
-      // Fonction pour simuler le chargement avec le ping
       function simulateLoading() {
         const elapsed = performance.now() - startTime;
         const ping = Math.round(elapsed);
-
-        // Mettre à jour le ping en temps réel
         pingEl.textContent = `⏱ Ping: ${ping}ms`;
 
-        // Déterminer la progression en fonction du temps
         let progress = 0;
         if (ping < 500) {
-          // Connexion rapide
           progress = Math.min(90, (ping / 500) * 90);
         } else if (ping < 1500) {
-          // Connexion moyenne
           progress = Math.min(90, 30 + ((ping - 500) / 1000) * 60);
         } else {
-          // Connexion lente
           progress = Math.min(100, 60 + ((ping - 1500) / 2000) * 40);
         }
 
-        // Ajuster avec les étapes
         if (stepIndex < steps.length - 1 && progress >= steps[stepIndex + 1].progress) {
           stepIndex++;
           statusEl.textContent = steps[stepIndex].status;
@@ -2031,25 +2226,24 @@
 
         progressFill.style.width = Math.min(progress, 100) + '%';
 
-        // Si on a atteint 100% ou que le ping est stable
         if (progress >= 100 || (ping > 3000 && progress > 80)) {
           finishLoading(name, city, idPlayer, operator, phone);
           return;
         }
 
-        // Continuer l'animation
         requestAnimationFrame(simulateLoading);
       }
 
-      // Démarrer l'animation
       simulateLoading();
     }
 
     function finishLoading(name, city, idPlayer, operator, phone) {
       const items = Object.values(cart);
-      const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+      let total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+      if (promoApplied) {
+        total = Math.round(total * 0.95);
+      }
 
-      // Construction du message WhatsApp
       let text = `🎮 *COMMANDE - FF DIAMOND SHOP 🇨🇲*\n\n`;
       text += `👤 *Client:* ${name}\n`;
       text += `📍 *Ville:* ${city}\n`;
@@ -2058,6 +2252,9 @@
       items.forEach(i => {
         text += `- ${i.name} (x${i.qty}) = ${i.price * i.qty} FCFA\n`;
       });
+      if (promoApplied) {
+        text += `\n🎉 *RÉDUCTION 5% APPLIQUÉE*\n`;
+      }
       text += `\n💰 *MONTANT TOTAL : ${total} FCFA*\n`;
       text += `📱 *Opérateur:* ${operator}\n`;
       text += `📞 *Numéro Mobile Money:* ${phone}\n`;
@@ -2065,27 +2262,49 @@
 
       const waUrl = `https://wa.me/237692426260?text=${encodeURIComponent(text)}`;
 
-      // Petit délai pour voir le 100%
       setTimeout(() => {
-        window.location.href = waUrl;
+        document.getElementById('loaderOverlay').style.display = "none";
+        document.querySelector('.content').style.display = "none";
+        document.getElementById('thankYouPage').style.display = "flex";
+        isProcessing = false;
+        cart = {};
+        updateCart();
+        promoApplied = false;
+        setTimeout(() => {
+          window.location.href = waUrl;
+        }, 2000);
       }, 500);
     }
 
-    // ============================================================
-    // 11. INITIALISATION
-    // ============================================================
+    function goHome() {
+      document.getElementById('thankYouPage').style.display = "none";
+      document.querySelector('.content').style.display = "block";
+      document.getElementById('modal').style.display = "none";
+      document.body.style.overflow = "auto";
+      window.scrollTo(0, 0);
+    }
+
     window.onload = function() {
+      const savedCart = localStorage.getItem('ffCart');
+      if (savedCart) {
+        try {
+          cart = JSON.parse(savedCart);
+          updateCart();
+        } catch (e) {}
+      }
       renderProducts();
       renderReviews();
       renderFaqs();
       updateCart();
-
-      // Vérifier si l'opérateur est déjà MTN
       const operatorSelect = document.getElementById('operator');
       if (operatorSelect) {
         operatorSelect.value = 'MTN Mobile Money';
       }
     };
+
+    window.addEventListener('beforeunload', function() {
+      localStorage.setItem('ffCart', JSON.stringify(cart));
+    });
   </script>
 
 </body>
