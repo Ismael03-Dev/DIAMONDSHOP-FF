@@ -36,12 +36,28 @@ for (const [target, list, image] of [["#packs", CONFIG.packs, CONFIG.packImage],
   ).join("");
 }
 
+let timer;
+function added(button) {
+  change(button.dataset.add, 1);
+  const toast = $("#toast");
+  toast.innerHTML = `<svg class="ico check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+    <span><b>Ajouté au panier</b><br>${find(button.dataset.add).name}</span><button class="btn" data-view>Voir</button>`;
+  toast.classList.add("show");
+  clearTimeout(timer);
+  timer = setTimeout(() => toast.classList.remove("show"), 3500);
+  button.textContent = "Ajouté";
+  button.classList.add("done");
+  clearTimeout(button.timer);
+  button.timer = setTimeout(() => { button.textContent = "Ajouter au panier"; button.classList.remove("done"); }, 1200);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) $("#open").animate([{ transform: "scale(1)" }, { transform: "scale(1.18)" }, { transform: "scale(1)" }], 400);
+}
+
 document.addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.add) { change(b.dataset.add, 1); $("#cart").showModal(); }
+  if (b.dataset.add) added(b);
   if (b.dataset.step) change(b.dataset.id, Number(b.dataset.step));
-  if (b.id === "open") $("#cart").showModal();
+  if (b.id === "open" || "view" in b.dataset) { $("#toast").classList.remove("show"); $("#cart").showModal(); }
   if (b.id === "close") $("#cart").close();
 });
 
@@ -60,7 +76,7 @@ $("#form").addEventListener("submit", e => {
   if (!total()) return void ($("#msg").textContent = "Ajoutez d'abord une offre au panier.");
   const d = Object.fromEntries(new FormData(e.target));
   const lines = Object.entries(cart).map(([id, q]) => `• ${q} x ${find(id).name} : ${money(find(id).price * q)}`);
-  const text = ["🦔 *Commande HedgehogStore*", ...lines, `*Total : ${money(total())}*`, "",
+  const text = ["*Commande HedgehogStore*", ...lines, `*Total : ${money(total())}*`, "",
     `ID Free Fire : ${d.player}`, `Pays : ${d.country}`, `Opérateur : ${d.operator}`, `Numéro : ${d.phone}`].join("\n");
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   $("#msg").textContent = "Envoyez le message dans WhatsApp pour finaliser votre commande.";
