@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HedgehogStore | Diamants Free Fire par Mobile Money</title>
+<title>HedgehogStore | Diamants Free Fire par Orange Money et MTN MoMo</title>
 <meta name="description" content="Diamants et abonnements Free Fire par Orange Money et MTN Mobile Money.">
 <meta property="og:title" content="HedgehogStore">
 <meta property="og:image" content="https://i.ibb.co/Rp9fMcYg/fce71fc7c445.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦔</text></svg>">
+<link rel="icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
-<header><div class="wrap bar"><a class="brand" href="index.html">🦔 HedgehogStore</a><nav><a href="#diamants">Diamants</a><a href="#abonnements">Abonnements</a><a href="#aide">Aide</a></nav><button class="btn" id="open">Panier <b id="count">0</b></button></div></header>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="logo.svg" alt="" width="36" height="36">HedgehogStore</a><nav><a href="#diamants">Diamants</a><a href="#abonnements">Abonnements</a><a href="#aide">Aide</a></nav><button class="btn" id="open"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Zm4 2V7a3 3 0 0 1 6 0v3"/></svg> Panier <b id="count">0</b></button></div></header>
 <main>
 <div class="hero"><div class="wrap split">
-<div><h1>Vos diamants Free Fire, payés par Mobile Money</h1>
+<div><h1>Vos diamants Free Fire, payés par Orange Money ou MTN Mobile Money</h1>
 <p>Sans carte bancaire et sans mot de passe : votre ID joueur suffit.</p>
 <a class="btn main" href="#diamants">Voir les prix</a></div>
 <img src="https://i.ibb.co/Rp9fMcYg/fce71fc7c445.jpg" alt="HedgehogStore, recharges Free Fire">
@@ -19,19 +19,20 @@
 <section id="diamants" class="wrap"><h2>Packs de diamants</h2><div class="grid" id="packs"></div></section>
 <section id="abonnements" class="wrap"><h2>Abonnements</h2><div class="grid" id="subs"></div></section>
 <section class="wrap"><h2>Commander en 3 étapes</h2><ol class="grid">
-<li>Ajoutez une offre au panier.</li><li>Indiquez votre ID joueur et votre numéro Mobile Money.</li><li>Envoyez la commande sur WhatsApp, puis réglez selon les instructions reçues.</li></ol></section>
+<li>Ajoutez une offre au panier.</li><li>Indiquez votre ID joueur et votre numéro Orange Money ou MTN Mobile Money.</li><li>Envoyez la commande sur WhatsApp, puis réglez selon les instructions reçues.</li></ol></section>
 <section id="pays" class="wrap"><h2>Pays et opérateurs</h2><div id="ops"></div></section>
-<section id="aide" class="wrap"><h2>Questions fréquentes</h2><details><summary>Où trouver mon ID joueur ?</summary><p>Dans Free Fire, touchez votre avatar : l’ID s’affiche sous votre pseudo.</p></details><details><summary>Faut-il donner mon mot de passe ?</summary><p>Non, jamais. Seul votre ID joueur est nécessaire. Ne partagez aucun code de vérification.</p></details><details><summary>Quand vais-je recevoir mes diamants ?</summary><p>En général sous 10 minutes après confirmation du paiement.</p></details><details><summary>Je n’ai rien reçu, que faire ?</summary><p>Écrivez-nous sur WhatsApp avec votre ID, le montant et la référence de la transaction.</p></details></section>
+<section id="aide" class="wrap"><h2>Questions fréquentes</h2><details><summary>Où trouver mon ID joueur ?</summary><p>Dans Free Fire, touchez votre avatar : l’ID s’affiche sous votre pseudo.</p></details><details><summary>Faut-il donner mon mot de passe ?</summary><p>Non, jamais. Seul votre ID joueur est nécessaire. Ne partagez aucun code de vérification.</p></details><details><summary>Quand vais-je recevoir mes diamants ?</summary><p>En général sous 10 minutes après confirmation du paiement.</p></details><details><summary>Je n’ai rien reçu, que faire ?</summary><p>Écrivez-nous sur WhatsApp avec votre ID, le montant et la référence de la transaction Orange Money ou MTN MoMo.</p></details></section>
 </main>
-<footer class="wrap"><p><a class="wa" target="_blank" rel="noopener">Support WhatsApp</a> | <a href="conditions.html">Conditions et remboursement</a> | <a href="mentions-legales.html">Mentions légales</a></p>
+<footer class="wrap"><p><a class="wa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4V5Zm4 4h8M8 12h5"/></svg> Support WhatsApp</a> | <a href="conditions.html">Conditions et remboursement</a> | <a href="mentions-legales.html">Mentions légales</a></p>
 <p>Service indépendant, non affilié à Garena ou Free Fire.</p></footer>
-<dialog id="cart"><div class="bar"><h2>Votre panier</h2><button class="btn" id="close" aria-label="Fermer">✕</button></div>
+<dialog id="cart"><div class="bar"><h2>Votre panier</h2><button class="btn" id="close" aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div id="items"></div><p class="bar">Total <strong id="total"></strong></p>
 <form id="form">
 <label>ID joueur Free Fire<input name="player" inputmode="numeric" pattern="[0-9]{6,14}" title="6 à 14 chiffres" required></label>
 <label>Pays<select name="country" id="country" required></select></label>
 <label>Opérateur<select name="operator" id="operator" required></select></label>
-<label>Numéro Mobile Money<input name="phone" type="tel" pattern="[+0-9][0-9 ]{6,16}" title="Chiffres et espaces" required></label>
+<label>Numéro Orange Money ou MTN MoMo<input name="phone" type="tel" pattern="[+0-9][0-9 ]{6,16}" title="Chiffres et espaces" required></label>
 <button class="btn main">Commander sur WhatsApp</button><p id="msg" role="status"></p></form></dialog>
+<div id="toast" role="status"></div>
 <script src="config.js"></script><script src="script.js"></script>
 </body></html>
