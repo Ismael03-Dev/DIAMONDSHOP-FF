@@ -35,3 +35,18 @@ input,select{font:inherit;padding:10px;border:1px solid var(--line);border-radiu
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media(max-width:700px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}ol.grid{grid-template-columns:1fr}.card{padding:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}
+.brand{display:flex;align-items:center;gap:8px}
+.btn{transition:transform .15s,background .2s,box-shadow .2s}
+.btn:hover{box-shadow:0 4px 12px #14183a26}
+.btn:active{transform:scale(.93)}
+.card{transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #14183a1f}
+.done{background:#18864b;border-color:#18864b;color:#fff}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:380px;margin-left:auto;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:var(--ink);color:#fff;visibility:hidden;opacity:0;transform:translateY(24px);transition:.3s}
+#toast.show{visibility:visible;opacity:1;transform:none}
+#toast span{flex:1}
+.check{color:#5ee39a;width:28px;height:28px}
+dialog[open]{animation:slide .3s ease-out}
+@keyframes slide{from{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
