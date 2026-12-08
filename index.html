@@ -46,19 +46,8 @@ nav a:hover{color:var(--text)}
 .cart-count{background:var(--accent);color:#1a1200;border-radius:999px;padding:2px 8px;font-size:.8rem;font-weight:800}
 @media(max-width:780px){nav ul{display:none}}
 
-.hero{padding:72px 0 48px;background:radial-gradient(900px 400px at 80% -10%,rgba(56,189,248,.18),transparent 60%),radial-gradient(700px 400px at 0% 0%,rgba(245,158,11,.14),transparent 60%)}
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
-.tag{display:inline-block;background:rgba(56,189,248,.12);color:var(--diamond);border:1px solid rgba(56,189,248,.3);padding:4px 12px;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:16px}
-.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:16px}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{color:var(--muted);font-size:1.08rem;max-width:520px;margin-bottom:24px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero-art{display:flex;justify-content:center}
-.hero-art svg,.hero-art img{width:min(320px,80%);filter:drop-shadow(0 20px 40px rgba(56,189,248,.25))}
-.points{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:.9rem}
-.points li{list-style:none;display:flex;gap:8px;align-items:center}
-.points li::before{content:"✓";color:var(--ok);font-weight:800}
-@media(max-width:780px){.hero-grid{grid-template-columns:1fr}.hero-art{order:-1}.hero-art svg,.hero-art img{width:150px}}
+.hero{padding:0;background:none;}
+.hero-banner{width:100%;border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,0.5);margin-top:20px;}
 
 .grid{display:grid;gap:16px}
 .packs{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
@@ -162,7 +151,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:#080c1a}
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="HedgehogStore – accueil">
-      <img id="siteLogo" src="https://example.com/hedgehogstore/logo.png" alt="Logo HedgehogStore" width="36" height="36">
+      <span style="font-size:28px;">🦔</span>
       <span>Hedgehog<b>Store</b></span>
     </a>
     <nav aria-label="Navigation principale">
@@ -182,24 +171,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:#080c1a}
 
 <main id="top">
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="tag">Sans carte bancaire</span>
-        <h1>Rechargez vos diamants <em>Free Fire</em> avec Mobile Money</h1>
-        <p>Payez avec Orange Money ou Mobile Money, renseignez uniquement votre ID joueur et recevez vos diamants. Pas de mot de passe demandé, jamais.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#boutique">Voir les offres</a>
-          <a class="btn btn-ghost" href="#fonctionnement">Comment ça marche</a>
-        </div>
-        <ul class="points">
-          <li>Seul l'ID joueur est demandé</li>
-          <li>Paiement par Mobile Money</li>
-          <li>Support par WhatsApp</li>
-        </ul>
-      </div>
-      <div class="hero-art">
-        <img id="heroImg" src="https://example.com/hedgehogstore/hero-diamond.png" alt="Diamants Free Fire" width="320" height="320">
-      </div>
+    <div class="wrap">
+      <img class="hero-banner" src="https://i.ibb.co/Rp9fMcYg/fce71fc7c445.jpg" alt="HedgehogStore - Recharge Free Fire">
     </div>
   </section>
 
@@ -258,7 +231,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:#080c1a}
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-fallback"/></svg><span>Hedgehog<b>Store</b></span></a>
+        <a class="brand" href="#top"><span style="font-size:28px;">🦔</span><span>Hedgehog<b>Store</b></span></a>
         <p style="color:var(--muted);font-size:.9rem;margin-top:12px;max-width:320px">Recharges Free Fire par Mobile Money, sans carte bancaire.</p>
       </div>
       <div>
@@ -281,7 +254,6 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:#080c1a}
 
 <a class="btn btn-primary wa" id="waFloat" href="#" target="_blank" rel="noopener">💬 Support WhatsApp</a>
 
-<!-- Drawer Panier -->
 <div class="drawer-overlay" id="drawerOverlay"></div>
 <div class="drawer" id="cartDrawer">
   <div class="drawer-head">
@@ -322,15 +294,15 @@ footer{border-top:1px solid var(--line);padding:40px 0 28px;background:#080c1a}
 const CONFIG = {
   whatsapp: "237692426260",
   images: {
-    logo:  "https://example.com/hedgehogstore/logo.png",
-    hero:  "https://example.com/hedgehogstore/hero-diamond.png",
-    pack1: "https://example.com/hedgehogstore/diamonds-1.png",
-    pack2: "https://example.com/hedgehogstore/diamonds-2.png",
-    pack3: "https://example.com/hedgehogstore/diamonds-3.png",
-    pack4: "https://example.com/hedgehogstore/diamonds-4.png",
-    pack5: "https://example.com/hedgehogstore/diamonds-5.png",
-    weekly:  "https://example.com/hedgehogstore/weekly-pass.png",
-    monthly: "https://example.com/hedgehogstore/monthly-pass.png"
+    logo:  "https://i.ibb.co/Rp9fMcYg/fce71fc7c445.jpg",
+    hero:  "https://i.ibb.co/Rp9fMcYg/fce71fc7c445.jpg",
+    pack1: "https://i.ibb.co/JWK7Bfw4/e13a41e2d42b.jpg",
+    pack2: "https://i.ibb.co/JWK7Bfw4/e13a41e2d42b.jpg",
+    pack3: "https://i.ibb.co/JWK7Bfw4/e13a41e2d42b.jpg",
+    pack4: "https://i.ibb.co/JWK7Bfw4/e13a41e2d42b.jpg",
+    pack5: "https://i.ibb.co/JWK7Bfw4/e13a41e2d42b.jpg",
+    weekly:  "https://i.ibb.co/B2W0qXCQ/799c595e1ba2.jpg",
+    monthly: "https://i.ibb.co/B2W0qXCQ/799c595e1ba2.jpg"
   }
 };
 
@@ -354,7 +326,7 @@ const OPERATORS = {
   "MTN Mobile Money": ["Cameroun","Côte d'Ivoire","Bénin","Congo-Brazzaville","Ghana","Guinée","Nigeria","Ouganda","Rwanda","Zambie","Liberia","Eswatini","Afrique du Sud"]
 };
 
-const fmt = n => new Intl.NumberFormat("fr-FR").format(n).replace(/ | /g," ");
+const fmt = n => new Intl.NumberFormat("fr-FR").format(n).replace(/ | /g," ");
 const $ = s => document.querySelector(s);
 
 function img(key, alt, fallback){
@@ -378,8 +350,7 @@ function fallbackOnError(el, fallback){
   }, {once:true});
 }
 
-$("#siteLogo").src = CONFIG.images.logo; fallbackOnError($("#siteLogo"),"logo-fallback");
-$("#heroImg").src = CONFIG.images.hero;  fallbackOnError($("#heroImg"),"diamond-fallback");
+$("#heroImg") && ($("#heroImg").src = CONFIG.images.hero);
 
 let cart = [];
 
@@ -516,14 +487,26 @@ $("#checkoutForm").addEventListener("submit", e => {
   if (!/^[+\d][\d\s-]{6,16}$/.test(phone)) return fail("Numéro Mobile Money invalide.");
   
   const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  let text = `Bonjour HedgehogStore, je souhaite commander :\n\n`;
+  const dateStr = new Date().toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
+  
+  let text = `🦔 *NOUVELLE COMMANDE - HEDGEHOGSTORE*\n`;
+  text += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+  text += `📦 *DÉTAIL DU PANIER :*\n`;
   cart.forEach(item => {
-    text += `• ${item.qty}x ${item.name} (${fmt(item.price * item.qty)} F)\n`;
+    text += `  • ${item.qty}x ${item.name}\n`;
+    text += `    └ _${fmt(item.price * item.qty)} F CFA_\n`;
   });
-  text += `\n*Total : ${fmt(total)} F*\n\n`;
-  text += `• ID joueur : ${playerId}\n`;
-  text += `• Pays : ${country}\n`;
-  text += `• Paiement : ${operator} – ${phone}\n`;
+  text += `\n💰 *TOTAL À PAYER : ${fmt(total)} F CFA*\n`;
+  text += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+  text += `👤 *INFORMATIONS JOUEUR :*\n`;
+  text += `  • ID Free Fire : \`${playerId}\`\n`;
+  text += `  • Pays : ${country}\n\n`;
+  text += `💳 *PAIEMENT :*\n`;
+  text += `  • Opérateur : ${operator}\n`;
+  text += `  • Numéro : ${phone}\n\n`;
+  text += `━━━━━━━━━━━━━━━━━━━━\n`;
+  text += `🕐 Commande passée le ${dateStr}\n`;
+  text += `_Merci de confirmer le paiement pour recevoir vos diamants._`;
   
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   
