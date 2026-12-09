@@ -8,11 +8,11 @@ const PRODUCTS = {
   m: { name: "Abonnement mensuel (30 jours)", price: 6500 }
 };
 
-const CURRENCY = {
-  "Cameroun": "XAF",
-  "Côte d'Ivoire": "XOF",
-  "Sénégal": "XOF",
-  "Burkina Faso": "XOF"
+const PAYABLE = {
+  "MTN Mobile Money": ["Cameroun"],
+  "Orange Money": ["Cameroun"]
 };
 
-module.exports = { PRODUCTS, CURRENCY };
+const DIAL = { "Cameroun": "237" };
+
+module.exports = { PRODUCTS, PAYABLE, DIAL };
