@@ -56,3 +56,28 @@ dialog[open]{animation:slide .3s ease-out}
 #pay{background:var(--paper);border-radius:10px;padding:12px}
 #pay p{margin:0 0 8px}
 .num{font:800 1.5rem "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sale{max-width:520px;padding-block:24px}
+#lines{list-style:none;padding:0;margin:0 0 8px}#lines li{padding:10px 0;border-bottom:1px solid var(--line)}
+.total strong{font:800 2.2rem "Barlow Condensed",sans-serif;color:var(--blue)}
+fieldset{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0}
+legend{font-weight:600;margin-bottom:4px;padding:0}
+.op{position:relative}.op input{position:absolute;opacity:0;width:100%;height:100%;margin:0}
+.op span{display:block;padding:14px 8px;border:2px solid var(--line);border-radius:10px;background:var(--white);text-align:center;font-weight:600;transition:.2s}
+.mtn input:checked+span{background:#ffcb05;border-color:#14183a}
+.om input:checked+span{background:#ff7900;border-color:#14183a;color:#fff}
+.op input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.op input:disabled+span{opacity:.45}
+.wide{width:100%;padding:14px;font-size:1.1rem}
+#overlay{position:fixed;inset:0;z-index:10;background:#14183af2;display:grid;place-items:center;padding:20px}
+#overlay[hidden]{display:none}
+.panel{background:var(--white);border-radius:20px;padding:32px 24px;max-width:380px;width:100%;text-align:center;animation:pop .3s ease-out}
+.panel .btn{margin:6px 3px 0}
+.mark{width:150px;height:150px;margin:0 auto 12px;display:block}
+.mark circle,.mark path{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:290;stroke-dashoffset:290;animation:draw .6s ease-out forwards}
+.mark path{stroke-dasharray:100;stroke-dashoffset:100;animation-duration:.4s;animation-delay:.5s}
+.ok circle,.ok path{stroke:#18864b}.no circle,.no path{stroke:#d92d20}
+.spin{width:64px;height:64px;border:6px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:turn 1s linear infinite;margin:0 auto 16px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mark circle,.mark path{stroke-dashoffset:0!important}}
