@@ -71,15 +71,32 @@ $("#country").addEventListener("change", e => {
   $("#operator").innerHTML = options(ops.filter(([, c]) => c.includes(e.target.value)).map(([o]) => o));
 });
 
-$("#form").addEventListener("submit", e => {
-  e.preventDefault();
-  if (!total()) return void ($("#msg").textContent = "Ajoutez d'abord une offre au panier.");
-  const d = Object.fromEntries(new FormData(e.target));
+function whatsappOrder(d) {
   const lines = Object.entries(cart).map(([id, q]) => `• ${q} x ${find(id).name} : ${money(find(id).price * q)}`);
   const text = ["*Commande HedgehogStore*", ...lines, `*Total : ${money(total())}*`, "",
     `ID Free Fire : ${d.player}`, `Pays : ${d.country}`, `Opérateur : ${d.operator}`, `Numéro : ${d.phone}`].join("\n");
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   $("#msg").textContent = "Envoyez le message dans WhatsApp pour finaliser votre commande.";
+}
+
+async function pay(d) {
+  const items = Object.entries(cart).map(([id, qty]) => ({ id, qty }));
+  const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...d, items }) });
+  const out = await r.json();
+  if (!r.ok || !out.link) throw new Error(out.error || "Paiement indisponible");
+  location.href = out.link;
+}
+
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("#msg");
+  if (!total()) return void (msg.textContent = "Ajoutez d'abord une offre au panier.");
+  const d = Object.fromEntries(new FormData(e.target));
+  if (!CONFIG.payCountries.includes(d.country)) return whatsappOrder(d);
+  const button = e.target.querySelector("button.main");
+  button.disabled = true;
+  msg.textContent = "Création du paiement…";
+  try { await pay(d); } catch (err) { msg.textContent = err.message; button.disabled = false; }
 });
 
 document.querySelectorAll(".wa").forEach(a => a.href = `https://wa.me/${CONFIG.whatsapp}`);
