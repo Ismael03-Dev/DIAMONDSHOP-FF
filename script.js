@@ -109,15 +109,6 @@ function sendProof() {
   $("#pay").innerHTML = "<p><b>Commande transmise.</b> Envoyez le message avec votre capture dans WhatsApp. Vos diamants arrivent après vérification du paiement, en général sous 10 minutes.</p>";
 }
 
-async function pay(d) {
-  const items = Object.entries(cart).map(([id, qty]) => ({ id, qty }));
-  const r = await fetch("/api/pay", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...d, items }) });
-  const out = await r.json();
-  if (!r.ok) throw new Error(out.error || "Paiement indisponible");
-  try { localStorage.setItem("order", out.order); } catch {}
-  location.href = out.link || "paiement.html";
-}
-
 $("#form").addEventListener("submit", async e => {
   e.preventDefault();
   const msg = $("#msg");
@@ -125,10 +116,8 @@ $("#form").addEventListener("submit", async e => {
   const d = Object.fromEntries(new FormData(e.target));
   if (!CONFIG.payNumbers[d.operator]) return void (msg.textContent = "Choisissez votre opérateur.");
   if (CONFIG.mode !== "api" || !(CONFIG.payments[d.operator] || []).includes(d.country)) return showManual(d);
-  const button = e.target.querySelector("button.main");
-  button.disabled = true;
-  msg.textContent = "Création du paiement…";
-  try { await pay(d); } catch (err) { msg.textContent = err.message; button.disabled = false; }
+  const c = Object.entries(cart).map(([id, q]) => `${id}:${q}`).join(",");
+  location.href = `payement?c=${c}&id=${d.player}&op=${encodeURIComponent(d.operator)}`;
 });
 
 document.querySelectorAll(".wa").forEach(a => a.href = `https://wa.me/${CONFIG.whatsapp}`);
