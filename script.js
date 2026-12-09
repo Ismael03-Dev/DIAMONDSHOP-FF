@@ -3,6 +3,7 @@ const money = n => n.toLocaleString("fr-FR") + " F CFA";
 const products = [...CONFIG.packs, ...CONFIG.subs];
 const find = id => products.find(p => p.id === id);
 let cart = {};
+let pending = null;
 try {
   const saved = JSON.parse(localStorage.getItem("cart")) || {};
   for (const [id, q] of Object.entries(saved)) if (find(id) && Number.isInteger(q) && q > 0) cart[id] = q;
@@ -25,6 +26,8 @@ function change(id, step) {
   cart[id] = (cart[id] || 0) + step;
   if (cart[id] < 1) delete cart[id];
   $("#msg").textContent = "";
+  $("#pay").innerHTML = "";
+  pending = null;
   render();
 }
 
@@ -57,26 +60,53 @@ document.addEventListener("click", e => {
   if (!b) return;
   if (b.dataset.add) added(b);
   if (b.dataset.step) change(b.dataset.id, Number(b.dataset.step));
+  if ("copy" in b.dataset) copyNumber(b);
+  if ("sent" in b.dataset) sendProof();
   if (b.id === "open" || "view" in b.dataset) { $("#toast").classList.remove("show"); $("#cart").showModal(); }
   if (b.id === "close") $("#cart").close();
 });
 
 const ops = Object.entries(CONFIG.operators);
 $("#ops").innerHTML = ops.map(([o, c]) => `<h3>${o}</h3><p>${c.join(", ")}</p>`).join("");
-const countries = [...new Set(ops.flatMap(([, c]) => c))].sort((a, b) => a.localeCompare(b, "fr"));
 const options = list => '<option value="">Choisir</option>' + list.map(x => `<option>${x}</option>`).join("");
-$("#country").innerHTML = options(countries);
-$("#operator").innerHTML = options([]);
-$("#country").addEventListener("change", e => {
-  $("#operator").innerHTML = options(ops.filter(([, c]) => c.includes(e.target.value)).map(([o]) => o));
-});
+function fillCountries() {
+  const op = $("#operator").value;
+  const list = op ? CONFIG.operators[op] : [...new Set(ops.flatMap(([, c]) => c))];
+  $("#country").innerHTML = options([...list].sort((a, b) => a.localeCompare(b, "fr")));
+}
+$("#operator").innerHTML = options(ops.map(([o]) => o));
+$("#operator").addEventListener("change", fillCountries);
+fillCountries();
 
-function whatsappOrder(d) {
+function showManual(d) {
+  const number = CONFIG.payNumbers[d.operator];
   const lines = Object.entries(cart).map(([id, q]) => `• ${q} x ${find(id).name} : ${money(find(id).price * q)}`);
-  const text = ["*Commande HedgehogStore*", ...lines, `*Total : ${money(total())}*`, "",
-    `ID Free Fire : ${d.player}`, `Pays : ${d.country}`, `Opérateur : ${d.operator}`, `Numéro : ${d.phone}`].join("\n");
+  pending = { d, lines, amount: total(), number };
+  $("#msg").textContent = "";
+  $("#pay").innerHTML = `<p>1. Envoyez <b>${money(pending.amount)}</b> par ${d.operator} au :</p>
+    <p class="num">${number} <button type="button" class="btn" data-copy>Copier</button></p>
+    <p>2. Faites une capture d'écran du paiement.</p>
+    <p>3. Cliquez ci-dessous, puis joignez la capture dans WhatsApp.</p>
+    <button type="button" class="btn main" data-sent>J'ai payé, envoyer la preuve</button>`;
+}
+
+async function copyNumber(b) {
+  try { await navigator.clipboard.writeText(pending.number); b.textContent = "Copié"; } catch { b.textContent = "Copie impossible"; }
+}
+
+function sendProof() {
+  if (!pending) return;
+  const { d, lines, amount, number } = pending;
+  const text = ["*Commande HedgehogStore*", ...lines, `*Total : ${money(amount)}*`, "",
+    `Paiement ${d.operator} envoyé au ${number}`, `Depuis le numéro : ${d.phone}`,
+    `ID Free Fire : ${d.player}`, `Pays : ${d.country}`, "", "Capture d'écran du paiement ci-dessous."].join("\n");
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-  $("#msg").textContent = "Envoyez le message dans WhatsApp pour finaliser votre commande.";
+  cart = {};
+  pending = null;
+  render();
+  $("#form").reset();
+  fillCountries();
+  $("#pay").innerHTML = "<p><b>Commande transmise.</b> Envoyez le message avec votre capture dans WhatsApp. Vos diamants arrivent après vérification du paiement, en général sous 10 minutes.</p>";
 }
 
 async function pay(d) {
@@ -93,7 +123,8 @@ $("#form").addEventListener("submit", async e => {
   const msg = $("#msg");
   if (!total()) return void (msg.textContent = "Ajoutez d'abord une offre au panier.");
   const d = Object.fromEntries(new FormData(e.target));
-  if (!(CONFIG.payments[d.operator] || []).includes(d.country)) return whatsappOrder(d);
+  if (!CONFIG.payNumbers[d.operator]) return void (msg.textContent = "Choisissez votre opérateur.");
+  if (CONFIG.mode !== "api" || !(CONFIG.payments[d.operator] || []).includes(d.country)) return showManual(d);
   const button = e.target.querySelector("button.main");
   button.disabled = true;
   msg.textContent = "Création du paiement…";
