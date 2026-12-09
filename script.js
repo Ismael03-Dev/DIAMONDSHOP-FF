@@ -81,10 +81,11 @@ function whatsappOrder(d) {
 
 async function pay(d) {
   const items = Object.entries(cart).map(([id, qty]) => ({ id, qty }));
-  const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...d, items }) });
+  const r = await fetch("/api/pay", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...d, items }) });
   const out = await r.json();
-  if (!r.ok || !out.link) throw new Error(out.error || "Paiement indisponible");
-  location.href = out.link;
+  if (!r.ok) throw new Error(out.error || "Paiement indisponible");
+  try { localStorage.setItem("order", out.order); } catch {}
+  location.href = out.link || "paiement.html";
 }
 
 $("#form").addEventListener("submit", async e => {
@@ -92,7 +93,7 @@ $("#form").addEventListener("submit", async e => {
   const msg = $("#msg");
   if (!total()) return void (msg.textContent = "Ajoutez d'abord une offre au panier.");
   const d = Object.fromEntries(new FormData(e.target));
-  if (!CONFIG.payCountries.includes(d.country)) return whatsappOrder(d);
+  if (!(CONFIG.payments[d.operator] || []).includes(d.country)) return whatsappOrder(d);
   const button = e.target.querySelector("button.main");
   button.disabled = true;
   msg.textContent = "Création du paiement…";
