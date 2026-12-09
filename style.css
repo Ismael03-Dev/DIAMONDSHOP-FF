@@ -52,3 +52,7 @@ dialog[open]{animation:slide .3s ease-out}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .big{width:56px;height:56px;color:#18864b}
 .btn[disabled]{opacity:.6;cursor:wait}
+#pay:empty{display:none}
+#pay{background:var(--paper);border-radius:10px;padding:12px}
+#pay p{margin:0 0 8px}
+.num{font:800 1.5rem "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
