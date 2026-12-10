@@ -81,3 +81,5 @@ legend{font-weight:600;margin-bottom:4px;padding:0}
 @keyframes turn{to{transform:rotate(360deg)}}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
 @media(prefers-reduced-motion:reduce){.mark circle,.mark path{stroke-dashoffset:0!important}}
+.msgbox{text-align:left;white-space:pre-wrap;font:.8rem/1.4 system-ui,sans-serif;max-height:38vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 8px}
+.panel{max-height:92vh;overflow:auto}
