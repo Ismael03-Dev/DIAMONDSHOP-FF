@@ -8,6 +8,7 @@ let items = [];
 let timer = 0;
 let tries = 0;
 let lastText = "";
+let testMode = false;
 
 const storedOrder = () => { try { return localStorage.getItem("order") || ""; } catch { return ""; } };
 
@@ -21,7 +22,7 @@ function panel(html) {
 function waiting(operator, long) {
   const hint = operator === "MTN Mobile Money" ? "Saisissez votre code PIN MoMo sur votre téléphone pour valider le paiement." : "Terminez le paiement sur Orange Money avec votre code PIN.";
   if (long) panel(`<h2>Toujours en attente</h2><p>La confirmation n'est pas encore arrivée.</p><button class="btn main" data-recheck>Revérifier</button> <button class="btn" data-close>Fermer</button>`);
-  else panel(`<div class="spin" aria-hidden="true"></div><h2>Paiement en cours</h2><p>${hint}</p>`);
+  else panel(`<div class="spin" aria-hidden="true"></div><h2>Paiement en cours</h2><p>${hint}</p>${testMode ? "<p><b>Mode test : aucun code PIN n'est envoyé au téléphone.</b></p>" : ""}`);
 }
 
 function fail(text) {
@@ -39,7 +40,7 @@ function receipt(d) {
   return ["🛒  HEDGEHOGSTORE  🛒", bar, "", "📦 DÉTAIL DU PANIER :", ...lines, "",
     `💰 TOTAL À PAYER : ${plain(money(d.amount))}`, bar, "",
     "👤 INFORMATIONS JOUEUR :", `  • ID Free Fire : ${d.player}`, `  • Pays : ${d.country}`, "",
-    "💳 PAIEMENT :", `  • Opérateur : ${d.operator}`, `  • Numéro : ${d.phone}`, `  • Référence : ${d.ref}`, "",
+    "💳 PAIEMENT :", `  • Opérateur : ${d.operator}`, `  • Numéro : ${CONFIG.payNumbers[d.operator]}`, `  • Payé depuis : ${d.phone}`, `  • Référence : ${d.ref}`, "",
     bar, `🕐 Commande passée le ${when}`, "Merci de confirmer le paiement pour recevoir vos diamants."].join("\n");
 }
 
@@ -47,7 +48,7 @@ function success(d) {
   try { localStorage.removeItem("cart"); } catch {}
   history.replaceState(null, "", location.pathname);
   lastText = receipt(d);
-  const number = CONFIG.confirmNumber;
+  const number = CONFIG.payNumbers[d.operator] || CONFIG.confirmNumber;
   panel(`${mark(true)}<h2>Paiement effectué</h2>
     <p>Copiez ce texte et envoyez-le au <b>${number}</b> pour recevoir vos diamants.</p>
     <pre class="msgbox">${lastText}</pre>
@@ -96,6 +97,7 @@ form.addEventListener("submit", async e => {
     });
     const out = await r.json();
     if (!r.ok) return fail(out.error || "Paiement indisponible pour le moment.");
+    testMode = Boolean(out.test);
     try { localStorage.setItem("order", out.order); } catch {}
     if (out.link) return void (location.href = out.link);
     tries = 0;
