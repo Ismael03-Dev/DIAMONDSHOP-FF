@@ -115,7 +115,7 @@ $("#form").addEventListener("submit", async e => {
   if (!total()) return void (msg.textContent = "Ajoutez d'abord une offre au panier.");
   const d = Object.fromEntries(new FormData(e.target));
   if (!CONFIG.payNumbers[d.operator]) return void (msg.textContent = "Choisissez votre opérateur.");
-  if (CONFIG.mode !== "api" || !(CONFIG.payments[d.operator] || []).includes(d.country)) return showManual(d);
+  if (CONFIG.mode !== "api" || !CONFIG.apiOperators.includes(d.operator) || !(CONFIG.payments[d.operator] || []).includes(d.country)) return showManual(d);
   const c = Object.entries(cart).map(([id, q]) => `${id}:${q}`).join(",");
   location.href = `payement?c=${c}&id=${d.player}&op=${encodeURIComponent(d.operator)}`;
 });
