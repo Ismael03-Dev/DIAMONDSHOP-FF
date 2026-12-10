@@ -34,7 +34,7 @@ module.exports = async (req, res) => {
   try {
     const started = await provider.start(order, `https://${req.headers.host}`);
     const { link, ...kept } = started;
-    return res.status(200).json({ order: sign({ ...order, ...kept, country: b.country }), link: link || null });
+    return res.status(200).json({ order: sign({ ...order, ...kept, country: b.country }), link: link || null, test: order.operator === "MTN Mobile Money" && (process.env.MOMO_TARGET_ENV || "sandbox") === "sandbox" });
   } catch (err) {
     console.error(err);
     return res.status(502).json({ error: "Le paiement n'a pas pu être créé" });
