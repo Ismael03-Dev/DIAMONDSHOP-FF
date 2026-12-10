@@ -1,6 +1,7 @@
 const CONFIG = {
   whatsapp: "237692426260",
-  mode: "manual",
+  mode: "api",
+  confirmNumber: "+237682671829",
   apiOperators: ["MTN Mobile Money"],
   payNumbers: { "MTN Mobile Money": "+237682671829", "Orange Money": "+237692426260" },
   payments: { "MTN Mobile Money": ["Cameroun"], "Orange Money": ["Cameroun"] },
