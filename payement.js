@@ -7,6 +7,7 @@ const form = $("#payform");
 let items = [];
 let timer = 0;
 let tries = 0;
+let lastText = "";
 
 const storedOrder = () => { try { return localStorage.getItem("order") || ""; } catch { return ""; } };
 
@@ -28,15 +29,35 @@ function fail(text) {
   panel(`${mark(false)}<h2>Échec du paiement</h2><p>${text}</p>${back}`);
 }
 
+const plain = s => s.replace(/\s/g, " ");
+
+function receipt(d) {
+  const bar = "━━━━━━━━━━━━━━━━━━━━";
+  const now = new Date();
+  const when = `${now.toLocaleDateString("fr-FR")} à ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
+  const lines = d.items.map(i => `  • ${i.qty}x ${i.name}\n    └ ${plain(money(i.price * i.qty))}`);
+  return ["🛒  HEDGEHOGSTORE  🛒", bar, "", "📦 DÉTAIL DU PANIER :", ...lines, "",
+    `💰 TOTAL À PAYER : ${plain(money(d.amount))}`, bar, "",
+    "👤 INFORMATIONS JOUEUR :", `  • ID Free Fire : ${d.player}`, `  • Pays : ${d.country}`, "",
+    "💳 PAIEMENT :", `  • Opérateur : ${d.operator}`, `  • Numéro : ${d.phone}`, `  • Référence : ${d.ref}`, "",
+    bar, `🕐 Commande passée le ${when}`, "Merci de confirmer le paiement pour recevoir vos diamants."].join("\n");
+}
+
 function success(d) {
-  try { localStorage.removeItem("cart"); localStorage.removeItem("order"); } catch {}
-  const lines = d.items.map(i => `• ${i.qty} x ${i.name}`);
-  const text = ["*Paiement HedgehogStore*", ...lines, `Total : ${money(d.amount)}`, `ID Free Fire : ${d.player}`, `Référence : ${d.ref}`].join("\n");
+  try { localStorage.removeItem("cart"); } catch {}
+  history.replaceState(null, "", location.pathname);
+  lastText = receipt(d);
+  const number = CONFIG.confirmNumber;
   panel(`${mark(true)}<h2>Paiement effectué</h2>
-    <p><b>${money(d.amount)}</b><br>ID Free Fire : ${d.player}</p>
-    <p>Vos diamants arrivent sur votre compte, en général sous 10 minutes.</p>
-    <a class="btn main" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a>
+    <p>Copiez ce texte et envoyez-le au <b>${number}</b> pour recevoir vos diamants.</p>
+    <pre class="msgbox">${lastText}</pre>
+    <button class="btn main" data-copy>Copier le texte</button>
+    <a class="btn" href="https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(lastText)}" target="_blank" rel="noopener">Ouvrir WhatsApp</a>
     <a class="btn" href="index.html">Retour à la boutique</a>`);
+}
+
+async function copyText(b) {
+  try { await navigator.clipboard.writeText(lastText); b.textContent = "Texte copié"; } catch { b.textContent = "Copie impossible, sélectionnez le texte"; }
 }
 
 async function check() {
@@ -88,6 +109,7 @@ overlay.addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
   if ("close" in b.dataset) { clearTimeout(timer); overlay.hidden = true; }
+  if ("copy" in b.dataset) copyText(b);
   if ("recheck" in b.dataset) { tries = 0; check(); }
 });
 
